@@ -16,11 +16,14 @@ class InboundMessage:
     timestamp: datetime = field(default_factory=datetime.now)
     media: list[str] = field(default_factory=list)  # Media URLs
     metadata: dict[str, Any] = field(default_factory=dict)  # Channel-specific data
+    # Optional override for how SessionManager groups history.
+    # If omitted, defaults to f"{channel}:{chat_id}" for backward compatibility.
+    session_id: str | None = None
     
     @property
     def session_key(self) -> str:
         """Unique key for session identification."""
-        return f"{self.channel}:{self.chat_id}"
+        return self.session_id or f"{self.channel}:{self.chat_id}"
 
 
 @dataclass

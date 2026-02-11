@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from typing import Any
 
 from nanobot.agent.tools.base import Tool
@@ -86,3 +88,9 @@ async def test_registry_returns_validation_error() -> None:
     reg.register(SampleTool())
     result = await reg.execute("sample", {"query": "hi"})
     assert "Invalid parameters" in result
+
+
+async def test_registry_execute_unknown_tool() -> None:
+    reg = ToolRegistry()
+    out = await reg.execute("does_not_exist", {})
+    assert "not found" in out
